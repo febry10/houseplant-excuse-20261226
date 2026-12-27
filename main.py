@@ -10,13 +10,25 @@ import os
 
 # The entry: one sentence, 1-200 chars, UTF-8, no links, no names.
 SENTENCE = (
-    "I didn't die of thirst \u2014 I died of embarrassment when the "
+    "I didn't die of thirst \u2014 I died of shame while the "
     "neighbour's fern watched you leave me one ice cube and a prayer."
 )
 
 
+def validate(sentence: str) -> None:
+    """Gate-check the entry sentence before writing it out."""
+    if not sentence:
+        raise ValueError("sentence must not be empty")
+    if len(sentence) > 200:
+        raise ValueError("sentence must be at most 200 chars")
+    if "\n" in sentence or "\r" in sentence:
+        raise ValueError("sentence must be a single line")
+    sentence.encode("utf-8")
+
+
 def main() -> None:
     os.umask(0o022)
+    validate(SENTENCE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
